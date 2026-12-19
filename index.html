@@ -43,22 +43,27 @@ body{display:flex;align-items:center;justify-content:center;
 @keyframes throb{from{transform:scale(.7)}to{transform:scale(1.25)}}
 #title{position:absolute;left:0;right:0;top:13.6cqw;text-align:center;color:#fff;text-shadow:0 .2cqw 1cqw rgba(0,0,0,.45);font-size:5cqw;font-weight:600;letter-spacing:.01em;line-height:7cqw;transition:opacity .25s}
 #digits{position:absolute;left:50%;top:22.6cqw;width:86cqw;height:24cqw;margin-left:-43cqw;box-sizing:border-box;border-radius:6.4cqw;display:flex;justify-content:center;align-items:center;gap:2cqw;
-  background:linear-gradient(160deg,rgba(255,255,255,.46),rgba(255,255,255,.22) 45%,rgba(255,255,255,.16));
-  border:.25cqw solid rgba(255,255,255,.6);
-  -webkit-backdrop-filter:blur(3cqw) saturate(1.4);backdrop-filter:blur(3cqw) saturate(1.4);
-  box-shadow:inset 0 .4cqw 1.4cqw rgba(255,255,255,.45),inset 0 -1.2cqw 2.4cqw rgba(255,255,255,.1)}
+  background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 42%,rgba(255,255,255,.04));
+  border:.25cqw solid rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(1.6cqw) saturate(1.3);backdrop-filter:blur(1.6cqw) saturate(1.3);
+  box-shadow:inset 0 .4cqw 1.2cqw rgba(255,255,255,.3),inset 0 -1cqw 2cqw rgba(255,255,255,.05)}
 #digits span{width:17.2cqw;text-align:center;color:#fff;font-size:14.8cqw;font-weight:700;line-height:24cqw;text-shadow:0 .2cqw 1cqw rgba(0,0,0,.5)}
 #note{position:absolute;left:6cqw;right:6cqw;top:148cqw;text-align:center;color:#fff;font-size:3.6cqw;font-weight:500;text-shadow:0 0 1cqw #000;opacity:0;transition:opacity .3s;pointer-events:none}
 #note.show{opacity:.95}
 .key{position:absolute;width:20cqw;height:20cqw;margin:-10cqw 0 0 -10cqw;box-sizing:border-box;border-radius:50%;padding:0;cursor:pointer;outline:none;
   display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:inherit;
-  background:linear-gradient(160deg,rgba(255,255,255,.48),rgba(255,255,255,.22) 50%,rgba(255,255,255,.15));
-  border:.25cqw solid rgba(255,255,255,.6);
-  -webkit-backdrop-filter:blur(2.4cqw) saturate(1.4);backdrop-filter:blur(2.4cqw) saturate(1.4);
-  box-shadow:inset 0 .4cqw 1.4cqw rgba(255,255,255,.42),inset 0 -1.4cqw 2.6cqw rgba(255,255,255,.1)}
+  background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 48%,rgba(255,255,255,.04));
+  border:.25cqw solid rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(1.4cqw) saturate(1.3);backdrop-filter:blur(1.4cqw) saturate(1.3);
+  box-shadow:inset 0 .4cqw 1.2cqw rgba(255,255,255,.3),inset 0 -1.2cqw 2.2cqw rgba(255,255,255,.05)}
+/* during the glow each round key lights up in pure white */
+.key::before{content:"";position:absolute;inset:-.25cqw;border-radius:50%;pointer-events:none;opacity:var(--kg,0);
+  background:radial-gradient(circle,rgba(255,255,255,.72) 0,rgba(255,255,255,.6) 60%,rgba(255,255,255,.8) 100%);
+  box-shadow:0 0 3.2cqw 1cqw rgba(255,255,255,.9),0 0 7cqw 2.4cqw rgba(255,255,255,.45)}
+.key b,.key i{position:relative}
 .key::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;opacity:0;transition:opacity .35s ease-out}
 .key.down::after{opacity:.4;transition:none}
-.key b{font-size:9.6cqw;font-weight:600;line-height:9.6cqw;margin-top:-.6cqw;text-shadow:0 .2cqw .8cqw rgba(0,0,0,.35)}
+.key b{font-size:9.6cqw;font-weight:600;line-height:9.6cqw;margin-top:-.6cqw;text-shadow:0 .2cqw .8cqw rgba(0,0,0,.45)}
 .key i{font-style:normal;font-size:2.5cqw;font-weight:700;letter-spacing:.42cqw;line-height:3cqw;height:3cqw;margin-right:-.42cqw}
 .key.zero b{margin-top:0}
 .key.zero i{display:none}
@@ -220,12 +225,13 @@ body{display:flex;align-items:center;justify-content:center;
     var t0=performance.now(), total=GLOW_RAMP+GLOW_HOLD+GLOW_FADE;
     (function frame(now){
       var t=now-t0, env;
-      if(t>=total){flood.style.opacity=0; bloom.style.opacity=0; glowRaf=0; return}
+      if(t>=total){flood.style.opacity=0; bloom.style.opacity=0; keysEl.style.setProperty('--kg',0); glowRaf=0; return}
       if(t<GLOW_RAMP) env=ease(t/GLOW_RAMP);
       else if(t<GLOW_RAMP+GLOW_HOLD) env=1;
       else env=1-ease((t-GLOW_RAMP-GLOW_HOLD)/GLOW_FADE);
       bloom.style.opacity=(ease(env/0.7)*FLOOD).toFixed(3);            // soft light from the middle first
-      flood.style.opacity=(ease((env-0.25)/0.75)*FLOOD).toFixed(3);    // then the whole screen
+      flood.style.opacity=(ease((env-0.25)/0.75)*FLOOD).toFixed(3);
+      keysEl.style.setProperty('--kg',ease(env).toFixed(3));        // keys glow white    // then the whole screen
       glowRaf=requestAnimationFrame(frame);
     })(t0);
     later(function(){stopFlash(false)},total);   // flash stops as the glow ends
@@ -250,7 +256,7 @@ body{display:flex;align-items:center;justify-content:center;
     timers.forEach(clearTimeout); timers=[];
     state='input'; code=''; saved=''; render('');
     title.textContent='Enter Passcode';
-    cancelAnimationFrame(glowRaf); glowRaf=0; flood.style.opacity=0; bloom.style.opacity=0; stopFlash(true);
+    cancelAnimationFrame(glowRaf); glowRaf=0; flood.style.opacity=0; bloom.style.opacity=0; keysEl.style.setProperty('--kg',0); stopFlash(true);
     home.classList.remove('in'); lock.classList.remove('out'); frame.classList.remove('off');
   }
 
