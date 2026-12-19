@@ -60,10 +60,36 @@ body{display:flex;align-items:center;justify-content:center;
 </div>
 
 <style>
-/* frame in the screen-recording red-orange, as thick as the recording bar (40 of 750): sides and bottom only */
-#frame{position:absolute;inset:0;box-sizing:border-box;border:0 solid #ff3b30;border-width:0 5.33cqw 5.33cqw;pointer-events:none;z-index:5}
+/* Frame in the screen-recording red-orange: top as thick as the recording bar (40 of 750),
+   thin sides and bottom, art deco corners. Hidden the moment the phone unlocks. */
+#frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;color:#ff3b30}
+#frame.off{display:none}
 </style>
-<div id="frame"></div>
+<svg id="frame" viewBox="0 0 750 1334" aria-hidden="true">
+  <defs>
+    <g id="deco">
+      <!-- stepped ziggurat -->
+      <path fill="currentColor" d="M0 0H66V5H48V14H34V24H24V34H14V48H5V66H0Z"/>
+      <!-- quarter sunburst -->
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M78 0A78 78 0 0 1 0 78"/>
+        <path d="M90 0A90 90 0 0 1 0 90" stroke-width="1"/>
+        <path d="M40 40L55.2 55.2M47 27L66.5 38.2M27 47L38.2 66.5M51 12L73.5 18M12 51L18 73.5"/>
+      </g>
+      <!-- speed lines with diamond tips -->
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path stroke-width="2" d="M100 7H196M7 100V196"/>
+        <path stroke-width="1.2" d="M100 13H160M13 100V160"/>
+      </g>
+      <path fill="currentColor" d="M204 7l6 -5l6 5l-6 5ZM7 204l-5 6l5 6l5 -6Z"/>
+    </g>
+  </defs>
+  <path fill="currentColor" d="M0 0H750V1334H0ZM6 40V1328H744V40Z" fill-rule="evenodd"/>
+  <use href="#deco" transform="translate(6 40)"/>
+  <use href="#deco" transform="translate(744 40) scale(-1 1)"/>
+  <use href="#deco" transform="translate(6 1328) scale(1 -1)"/>
+  <use href="#deco" transform="translate(744 1328) scale(-1 -1)"/>
+</svg>
 
 </div>
 <script>
@@ -81,7 +107,7 @@ body{display:flex;align-items:center;justify-content:center;
   var UNLOCKED_AT      = 0;     // "Phone Unlocked" appears this long after the last digit
 
   var $ = function(id){return document.getElementById(id)};
-  var lock=$('lock'), home=$('home'), glow=$('glow'), flood=$('flood'), title=$('title');
+  var lock=$('lock'), home=$('home'), glow=$('glow'), flood=$('flood'), title=$('title'), frame=$('frame');
   var slots=[].slice.call($('digits').children);
   var keysEl=$('keys'), keyBy={};
   // key centres measured from the screenshot (750 x 1334)
@@ -216,6 +242,7 @@ body{display:flex;align-items:center;justify-content:center;
   }
   function unlock(){
     state='home';
+    frame.classList.add('off');
     stopFlash(true);
     lock.classList.add('out');
     later(function(){home.classList.add('in')},120);
@@ -225,7 +252,7 @@ body{display:flex;align-items:center;justify-content:center;
     state='input'; code=''; saved=''; render('');
     title.textContent='Enter Passcode';
     cancelAnimationFrame(glowRaf); glowRaf=0; glow.style.opacity=0; flood.style.opacity=0; stopFlash(true);
-    home.classList.remove('in'); lock.classList.remove('out');
+    home.classList.remove('in'); lock.classList.remove('out'); frame.classList.remove('off');
   }
 
   $('emergency').addEventListener('click',testFlash);
