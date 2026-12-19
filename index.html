@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Jellyfish Lock Screen</title>
+<meta name="claude:search" content="A phone passcode lock screen with a jellyfish wallpaper and a glass number keypad. Tap in any four digits; they vanish, and after a pause the jellyfish light up, the code types itself back in, and the screen unlocks to a Home Screen. A magic-trick style lock screen prop.">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
+body{display:flex;align-items:center;justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* All sizes are in cqw: 1cqw = 7.5px of the original 750px-wide screenshot */
+.stage{position:relative;width:min(100vw,calc(100dvh*750/1334));aspect-ratio:750/1334;overflow:hidden;background:#000;container-type:inline-size}
+.layer{position:absolute;inset:0;background-size:100% 100%}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+<style>
+#home{background-image:url(home.jpg);opacity:0;transform:scale(4);transform-origin:50% 42%}
+#home.in{opacity:1;transform:scale(1);transition:transform .6s cubic-bezier(.2,.9,.25,1.04),opacity .12s linear}
+</style>
+<div class="layer" id="home"></div>
+
+<style>
+#lock{transition:opacity .16s linear}
+#lock.out{opacity:0;pointer-events:none}
+#wall{background-image:url(lock.jpg)}
+#glow{background-image:url(glow.jpg);mix-blend-mode:screen;opacity:0;transition:opacity 2.5s ease-in-out}
+#glow.on{opacity:.8}
+#glow.on.pulse{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.8}50%{opacity:.52}}
+#title{position:absolute;left:0;right:0;top:25.6cqw;text-align:center;color:#fff;font-size:5cqw;font-weight:600;letter-spacing:.01em;line-height:7cqw;transition:opacity .25s}
+#digits{position:absolute;left:0;right:0;top:34.4cqw;height:9cqw;display:flex;justify-content:center}
+#digits span{width:10.27cqw;text-align:center;color:#fff;font-size:6.6cqw;font-weight:500;line-height:9cqw;text-shadow:0 0 1.2cqw rgba(0,0,40,.45)}
+.key{position:absolute;width:20cqw;height:20cqw;margin:-10cqw 0 0 -10cqw;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,0);transition:background .35s ease-out;cursor:pointer;outline:none}
+.key.down{background:rgba(255,255,255,.42);transition:none}
+#cancel{position:absolute;left:62cqw;top:159cqw;width:31cqw;height:12cqw;background:none;border:0;padding:0;outline:none}
+</style>
+<div class="layer" id="lock">
+  <div class="layer" id="wall"></div>
+  <div class="layer" id="glow"></div>
+  <div id="title">Enter Passcode</div>
+  <div id="digits" aria-live="off"><span></span><span></span><span></span><span></span></div>
+  <div id="keys"></div>
+  <button id="cancel" aria-label="Cancel"></button>
+</div>
+
+</div>
+<script>
+(function(){
+  // Timing, in milliseconds
+  var HOLD_AFTER_ENTRY = 12000; // nothing happens
+  var GLOW_RAMP        = 2500;  // jellyfish fill with light
+  var TYPE_SPAN        = 2000;  // code types itself in
+  var SHOW_CODE        = 1500;  // code stays on screen
+  var SHOW_UNLOCKED    = 1200;  // "Phone Unlocked" before the Home Screen
+
+  var $ = function(id){return document.getElementById(id)};
+  var lock=$('lock'), home=$('home'), glow=$('glow'), title=$('title');
+  var slots=[].slice.call($('digits').children);
+  var keysEl=$('keys'), keyBy={};
+  // key centres measured from the screenshot (750 x 1334)
+  var cols=[169,375,581], rows=[487,663,838,1015];
+  [[1,0,0],[2,1,0],[3,2,0],[4,0,1],[5,1,1],[6,2,1],[7,0,2],[8,1,2],[9,2,2],[0,1,3]].forEach(function(k){
+    var b=document.createElement('button');
+    b.className='key'; b.setAttribute('aria-label',k[0]);
+    b.style.left=(cols[k[1]]/7.5)+'cqw'; b.style.top=(rows[k[2]]/7.5)+'cqw';
+    b.addEventListener('pointerdown',function(e){e.preventDefault(); if(state==='input') press(k[0])});
+    keysEl.appendChild(b); keyBy[k[0]]=b;
+  });
+
+  var state='input', code='', saved='', timers=[];
+  function later(fn,ms){timers.push(setTimeout(fn,ms))}
+  function render(str){slots.forEach(function(s,i){s.textContent=str[i]||''})}
+  function flash(d){var b=keyBy[d]; b.classList.add('down'); setTimeout(function(){b.classList.remove('down')},110)}
+
+  function press(d){
+    flash(d); code+=d; render(code);
+    if(code.length===4){
+      saved=code; code=''; state='waiting';
+      later(function(){render('')},90);            // vanishes
+      later(startGlow,HOLD_AFTER_ENTRY);
+    }
+  }
+  function startGlow(){
+    glow.classList.add('on');
+    later(function(){glow.classList.add('pulse'); autoType()},GLOW_RAMP);
+  }
+  function autoType(){
+    var shown='';
+    saved.split('').forEach(function(d,i){
+      later(function(){flash(d); shown+=d; render(shown)}, i*TYPE_SPAN/3);
+    });
+    later(function(){title.textContent='Phone Unlocked'}, TYPE_SPAN+SHOW_CODE);
+    later(unlock, TYPE_SPAN+SHOW_CODE+SHOW_UNLOCKED);
+  }
+  function unlock(){
+    state='home';
+    lock.classList.add('out');
+    later(function(){home.classList.add('in')},120);
+  }
+  function reset(){
+    timers.forEach(clearTimeout); timers=[];
+    state='input'; code=''; saved=''; render('');
+    title.textContent='Enter Passcode';
+    glow.classList.remove('on','pulse');
+    home.classList.remove('in'); lock.classList.remove('out');
+  }
+
+  $('cancel').addEventListener('pointerdown',function(){ if(state==='input'){code=''; render('')} });
+  // Double-tap the Home Screen to lock again
+  var lastTap=0;
+  home.addEventListener('pointerdown',function(){
+    if(state!=='home') return;
+    var n=Date.now(); if(n-lastTap<400) reset(); lastTap=n;
+  });
+  document.addEventListener('contextmenu',function(e){e.preventDefault()});
+  document.addEventListener('gesturestart',function(e){e.preventDefault()});
+  ['lock.jpg','glow.jpg','home.jpg'].forEach(function(s){var i=new Image(); i.src=s});
+})();
+</script>
+</body>
+</html>
