@@ -29,8 +29,8 @@ body{display:flex;align-items:center;justify-content:center;
 #lock{transition:opacity .16s linear}
 #lock.out{opacity:0;pointer-events:none}
 #wall{background-image:url(lock.jpg)}
-#glow{background-image:url(glow.jpg);mix-blend-mode:screen;opacity:0;filter:brightness(1.9) saturate(1.1);will-change:opacity}
-#flood{background-image:url(gold.jpg);opacity:0;will-change:opacity;pointer-events:none}
+#glow{background-image:url(glow.jpg);mix-blend-mode:screen;opacity:0;filter:brightness(1.5) saturate(1.1);will-change:opacity}
+#flood{background-image:url(lit.jpg);opacity:0;will-change:opacity;pointer-events:none}
 #title{position:absolute;left:0;right:0;top:13.6cqw;text-align:center;color:#fff;font-size:5cqw;font-weight:600;letter-spacing:.01em;line-height:7cqw;transition:opacity .25s}
 #digits{position:absolute;left:50%;top:22.6cqw;width:86cqw;height:24cqw;margin-left:-43cqw;box-sizing:border-box;border-radius:6.4cqw;display:flex;justify-content:center;align-items:center;gap:2cqw;
   background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,236,170,.16) 45%,rgba(255,255,255,.10));
@@ -65,7 +65,7 @@ body{display:flex;align-items:center;justify-content:center;
   // Timing, in milliseconds
   var HOLD_AFTER_ENTRY = 12000; // nothing happens
   var FLASH_LEAD       = 1000;  // flash starts flickering this long before the glow, and stops when the glow ends
-  var FLOOD            = 0.88;  // how fully the blue background turns gold (0 to 1)
+  var FLOOD            = 1;     // how fully the whole screen lights up in its own colours (0 to 1)
   var GLOW_RAMP        = 2500;  // jellyfish fill with light
   var GLOW_HOLD        = 2000;  // stay lit, pulsing
   var GLOW_FADE        = 4500;  // light fades slowly back out
@@ -232,7 +232,7 @@ body{display:flex;align-items:center;justify-content:center;
   });
   document.addEventListener('contextmenu',function(e){e.preventDefault()});
   document.addEventListener('gesturestart',function(e){e.preventDefault()});
-  ['lock.jpg','glow.jpg','gold.jpg','home.jpg'].forEach(function(s){var i=new Image(); i.src=s});
+  ['lock.jpg','glow.jpg','lit.jpg','home.jpg'].forEach(function(s){var i=new Image(); i.src=s});
 })();
 </script>
 </body>

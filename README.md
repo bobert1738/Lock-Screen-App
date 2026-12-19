@@ -4,7 +4,7 @@ A passcode lock screen with a jellyfish wallpaper, built as a single web page.
 
 1. Tap in any four digits. They show as numbers in the frosted box, then vanish.
 2. Nothing happens for 12 seconds. The phone's flash starts flickering erratically 1 second before the end of that wait.
-3. The whole screen turns glowing gold with the jellyfish, then fades slowly back. The flash stops when the glow ends.
+3. The whole screen lights up in its own colours (blue glows blue, the jellyfish glow gold), then fades slowly back. The flash stops when the glow ends.
 4. One second later the code types itself back in over 3 seconds.
 5. "Phone Unlocked" appears, and right after the last digit the screen opens to the Home Screen.
 
@@ -19,7 +19,7 @@ for the camera, blinks the flash twice and says why if it can't. The flicker is 
 - `index.html` – the app (timings are at the top of the script)
 - `lock.jpg` – lock screen wallpaper and keypad
 - `glow.jpg` – light layer for the jellyfish glow
-- `gold.jpg` – gold version of the wallpaper for the whole-screen glow
+- `lit.jpg` – brightened wallpaper for the whole-screen glow
 - `home.jpg` – Home Screen shown after unlocking
 
 ## Running it
