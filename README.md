@@ -2,13 +2,18 @@
 
 A passcode lock screen with a jellyfish wallpaper, built as a single web page.
 
-1. Tap in any four digits. They show as numbers, then vanish.
-2. Nothing happens for 12 seconds.
-3. The jellyfish light up.
-4. The code types itself back in over 2 seconds and stays for 1.5 seconds.
-5. "Phone Unlocked" appears and the screen opens to the Home Screen.
+1. Tap in any four digits. They show as numbers on frosted circles, then vanish.
+2. Nothing happens for 12 seconds. The phone's flash starts strobing 2 seconds before the end of that wait.
+3. The jellyfish light up, then fade back.
+4. One second later the code types itself back in over 3 seconds and stays for 3 seconds.
+5. "Phone Unlocked" appears, the flash stops and the screen opens to the Home Screen.
 
 Double-tap the Home Screen to lock again. Cancel clears a partly entered code.
+
+The flash needs camera permission and a browser that lets a web page switch the
+torch (Safari on iOS 17.4 or later, Chrome on Android). Tap Emergency, or the
+first digit, to get the permission prompt. The strobe runs at about 5 flashes a
+second; flashing light can affect people with photosensitive epilepsy.
 
 ## Files
 
