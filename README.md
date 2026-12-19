@@ -1,6 +1,6 @@
 # Lock Screen App
 
-A passcode lock screen, built as a single web page: jellyfish wallpaper,
+A passcode lock screen, built as a single web page: dark ocean wallpaper,
 a red-orange border and a glass keypad.
 
 1. Tap in any four digits. They show as numbers in the frosted box, then vanish.
