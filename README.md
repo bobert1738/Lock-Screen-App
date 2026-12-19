@@ -1,6 +1,6 @@
 # Lock Screen App
 
-A passcode lock screen, built as a single web page: black background,
+A passcode lock screen, built as a single web page: jellyfish wallpaper,
 a red-orange border and a glass keypad.
 
 1. Tap in any four digits. They show as numbers in the frosted box, then vanish.
@@ -18,6 +18,7 @@ for the camera, blinks the flash twice and says why if it can't. The flicker is 
 ## Files
 
 - `index.html` – the app (timings are at the top of the script)
+- `wall.jpg` – lock screen wallpaper with the glass keys
 - `home.jpg` – Home Screen shown after unlocking
 
 ## Running it
