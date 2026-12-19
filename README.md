@@ -18,6 +18,8 @@ for the camera, blinks the flash twice and says why if it can't. The flicker is 
 ## Files
 
 - `index.html` – the app (timings are at the top of the script)
+- `keys.jpg` – the ten glass key circles
+- `box.jpg` – matching glass texture for the digit box
 - `home.jpg` – Home Screen shown after unlocking
 
 ## Running it
