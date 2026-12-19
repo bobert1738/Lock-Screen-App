@@ -63,7 +63,7 @@ body{display:flex;align-items:center;justify-content:center;
 (function(){
   // Timing, in milliseconds
   var HOLD_AFTER_ENTRY = 12000; // nothing happens
-  var FLASH_STEP       = 100;   // flash on/off step (100 = 5 flashes a second)
+  var FLASH_LEAD       = 2000;  // flash starts flickering this long before the glow, and stops when the glow ends
   var GLOW_RAMP        = 2500;  // jellyfish fill with light
   var GLOW_HOLD        = 2000;  // stay lit, pulsing
   var GLOW_FADE        = 4500;  // light fades slowly back out
@@ -137,11 +137,17 @@ body{display:flex;align-items:center;justify-content:center;
     });
   }
   function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  // Uneven, erratic flicker: quick stutters, the odd longer flare, and short gaps
+  function flickerGap(on){
+    var r=Math.random();
+    if(on) return r<0.7 ? 25+Math.random()*60 : 90+Math.random()*130;          // lit: mostly brief blips
+    return r<0.55 ? 25+Math.random()*55 : r<0.88 ? 90+Math.random()*120 : 230+Math.random()*170; // dark: sometimes a pause
+  }
   function strobe(){
     if(strobing) return; strobing=true; var on=false;
     armFlash().then(function step(){
       if(!strobing){torch(false); return}
-      on=!on; torch(on).then(function(){setTimeout(step,FLASH_STEP)});
+      on=!on; torch(on).then(function(){setTimeout(step,flickerGap(on))});
     });
   }
   function stopFlash(release){
@@ -170,6 +176,7 @@ body{display:flex;align-items:center;justify-content:center;
     if(code.length===4){
       saved=code; code=''; state='waiting';
       later(function(){render('')},90);            // vanishes
+      later(strobe,HOLD_AFTER_ENTRY-FLASH_LEAD);
       later(startGlow,HOLD_AFTER_ENTRY);
     }
   }
@@ -187,10 +194,10 @@ body{display:flex;align-items:center;justify-content:center;
       glow.style.opacity=(env*breathe).toFixed(3);
       glowRaf=requestAnimationFrame(frame);
     })(t0);
+    later(function(){stopFlash(false)},total);   // flash stops as the glow ends
     later(autoType,total+AFTER_GLOW);
   }
   function autoType(){
-    strobe();                                   // flash runs only while the code types itself in
     var shown='';
     saved.split('').forEach(function(d,i){
       later(function(){flash(d); shown+=d; render(shown)}, i*TYPE_SPAN/3);
