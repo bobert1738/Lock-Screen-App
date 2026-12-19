@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Lock Screen App</title>
-<meta name="claude:search" content="A black phone passcode lock screen with a red-orange border and a glass number keypad. Tap in any four digits; they vanish, and after a pause the whole screen glows bright red, the code types itself back in, and the screen unlocks to a Home Screen. A magic-trick style lock screen prop.">
+<meta name="claude:search" content="A black phone passcode lock screen with a red-orange border and a glass number keypad. Tap in any four digits; they vanish, and after a pause the whole screen erupts in a wild red and white glow, the code types itself back in, and the screen unlocks to a Home Screen. A magic-trick style lock screen prop.">
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
 body{display:flex;align-items:center;justify-content:center;
@@ -28,31 +28,48 @@ body{display:flex;align-items:center;justify-content:center;
 <style>
 #lock{transition:opacity .16s linear}
 #lock.out{opacity:0;pointer-events:none}
-#title{position:absolute;left:0;right:0;top:13.6cqw;text-align:center;color:#fff;font-size:5cqw;font-weight:600;letter-spacing:.01em;line-height:7cqw;transition:opacity .25s}
+/* The glow sits behind the glass keys and digit box. Red light blooms out of the middle,
+   then the whole screen turns red with spinning white and deep-red rays and a pulsing
+   white-hot core. Both layers only change opacity along a smooth curve. */
+#bloom,#flood{position:absolute;inset:0;opacity:0;will-change:opacity;pointer-events:none;overflow:hidden}
+#bloom{background:radial-gradient(ellipse 85% 62% at 50% 47%,#ff1400 0,rgba(255,20,0,.92) 22%,rgba(255,20,0,.55) 48%,rgba(255,20,0,.18) 74%,rgba(255,20,0,0) 100%)}
+#flood{background:#ff1400}
+#flood i{position:absolute;left:50%;top:47%;border-radius:50%;will-change:transform}
+.rays{width:260cqw;height:260cqw;margin:-130cqw 0 0 -130cqw}
+.r1{background:repeating-conic-gradient(rgba(255,255,255,0) 0deg,rgba(255,255,255,.95) 9deg,rgba(255,255,255,0) 20deg,rgba(255,255,255,0) 36deg);animation:spin 7s linear infinite}
+.r2{background:repeating-conic-gradient(rgba(110,0,0,0) 0deg,rgba(110,0,0,.75) 11deg,rgba(110,0,0,0) 24deg,rgba(255,255,255,.55) 33deg,rgba(110,0,0,0) 45deg);animation:spin 5s linear infinite reverse}
+.core{width:170cqw;height:170cqw;margin:-85cqw 0 0 -85cqw;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.95) 16%,rgba(255,225,215,.6) 34%,rgba(255,60,30,.25) 52%,rgba(255,20,0,0) 68%);animation:throb .8s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes throb{from{transform:scale(.7)}to{transform:scale(1.25)}}
+#title{position:absolute;left:0;right:0;top:13.6cqw;text-align:center;color:#fff;text-shadow:0 .2cqw 1cqw rgba(0,0,0,.45);font-size:5cqw;font-weight:600;letter-spacing:.01em;line-height:7cqw;transition:opacity .25s}
 #digits{position:absolute;left:50%;top:22.6cqw;width:86cqw;height:24cqw;margin-left:-43cqw;box-sizing:border-box;border-radius:6.4cqw;display:flex;justify-content:center;align-items:center;gap:2cqw;
-  background:linear-gradient(160deg,rgba(255,255,255,.24),rgba(255,255,255,.10) 45%,rgba(255,255,255,.07));
-  border:.25cqw solid rgba(255,59,48,.75);
-  box-shadow:inset 0 .3cqw 1.2cqw rgba(255,255,255,.22),inset 0 -1.2cqw 2.4cqw rgba(255,255,255,.05)}
+  background:linear-gradient(160deg,rgba(255,255,255,.46),rgba(255,255,255,.22) 45%,rgba(255,255,255,.16));
+  border:.25cqw solid rgba(255,255,255,.6);
+  -webkit-backdrop-filter:blur(3cqw) saturate(1.4);backdrop-filter:blur(3cqw) saturate(1.4);
+  box-shadow:inset 0 .4cqw 1.4cqw rgba(255,255,255,.45),inset 0 -1.2cqw 2.4cqw rgba(255,255,255,.1)}
 #digits span{width:17.2cqw;text-align:center;color:#fff;font-size:14.8cqw;font-weight:700;line-height:24cqw;text-shadow:0 .2cqw 1cqw rgba(0,0,0,.5)}
 #note{position:absolute;left:6cqw;right:6cqw;top:148cqw;text-align:center;color:#fff;font-size:3.6cqw;font-weight:500;text-shadow:0 0 1cqw #000;opacity:0;transition:opacity .3s;pointer-events:none}
 #note.show{opacity:.95}
 .key{position:absolute;width:20cqw;height:20cqw;margin:-10cqw 0 0 -10cqw;box-sizing:border-box;border-radius:50%;padding:0;cursor:pointer;outline:none;
   display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:inherit;
-  background:linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,.11) 50%,rgba(255,255,255,.07));
-  border:.25cqw solid rgba(255,59,48,.7);
-  box-shadow:inset 0 .3cqw 1.2cqw rgba(255,255,255,.2),inset 0 -1.4cqw 2.6cqw rgba(255,255,255,.05)}
+  background:linear-gradient(160deg,rgba(255,255,255,.48),rgba(255,255,255,.22) 50%,rgba(255,255,255,.15));
+  border:.25cqw solid rgba(255,255,255,.6);
+  -webkit-backdrop-filter:blur(2.4cqw) saturate(1.4);backdrop-filter:blur(2.4cqw) saturate(1.4);
+  box-shadow:inset 0 .4cqw 1.4cqw rgba(255,255,255,.42),inset 0 -1.4cqw 2.6cqw rgba(255,255,255,.1)}
 .key::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;opacity:0;transition:opacity .35s ease-out}
 .key.down::after{opacity:.4;transition:none}
-.key b{font-size:9.6cqw;font-weight:600;line-height:9.6cqw;margin-top:-.6cqw}
+.key b{font-size:9.6cqw;font-weight:600;line-height:9.6cqw;margin-top:-.6cqw;text-shadow:0 .2cqw .8cqw rgba(0,0,0,.35)}
 .key i{font-style:normal;font-size:2.5cqw;font-weight:700;letter-spacing:.42cqw;line-height:3cqw;height:3cqw;margin-right:-.42cqw}
 .key.zero b{margin-top:0}
 .key.zero i{display:none}
-.txt{color:#fff;font-family:inherit;font-size:4.6cqw;font-weight:400;cursor:pointer}
+.txt{color:#fff;text-shadow:0 .2cqw 1cqw rgba(0,0,0,.45);font-family:inherit;font-size:4.6cqw;font-weight:400;cursor:pointer}
 #cam{position:absolute;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none}
 #emergency{position:absolute;left:7cqw;top:158.8cqw;width:31cqw;height:12cqw;background:none;border:0;padding:0;outline:none}
 #cancel{position:absolute;left:62cqw;top:158.8cqw;width:31cqw;height:12cqw;background:none;border:0;padding:0;outline:none}
 </style>
 <div class="layer" id="lock">
+  <div id="bloom"></div>
+  <div id="flood"><i class="rays r1"></i><i class="rays r2"></i><i class="core"></i></div>
   <div id="title">Enter Passcode</div>
   <div id="digits" aria-live="off"><span></span><span></span><span></span><span></span></div>
   <div id="keys"></div>
@@ -72,24 +89,13 @@ body{display:flex;align-items:center;justify-content:center;
   <path fill="currentColor" d="M0 0H750V1334H0ZM6 40V1328H744V40Z" fill-rule="evenodd"/>
 </svg>
 
-<style>
-/* The glow, on top of everything. Light first blooms softly out of the middle of the
-   black background, then spreads until the whole screen is solid red. Both layers
-   only ever change opacity along a smooth curve, so nothing starts or stops abruptly. */
-#bloom,#flood{position:absolute;inset:0;opacity:0;will-change:opacity;pointer-events:none;z-index:6}
-#bloom{background:radial-gradient(ellipse 85% 62% at 50% 47%,#ff1400 0,rgba(255,20,0,.92) 22%,rgba(255,20,0,.55) 48%,rgba(255,20,0,.18) 74%,rgba(255,20,0,0) 100%)}
-#flood{background:#ff1400}
-</style>
-<div id="bloom"></div>
-<div id="flood"></div>
-
 </div>
 <script>
 (function(){
   // Timing, in milliseconds
   var HOLD_AFTER_ENTRY = 12000; // nothing happens
   var FLASH_LEAD       = 2000;  // flash starts flickering this long before the glow, and stops when the glow ends
-  var FLOOD            = 1;     // peak brightness of the glow (1 = the whole screen solid red)
+  var FLOOD            = 1;     // peak brightness of the glow (1 = full strength)
   var GLOW_RAMP        = 2500;  // screen fills with light
   var GLOW_HOLD        = 2000;  // stay at full brightness
   var GLOW_FADE        = 4500;  // light fades slowly back out
