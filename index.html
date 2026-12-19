@@ -31,6 +31,7 @@ body{display:flex;align-items:center;justify-content:center;
 #wall{background-image:url(lock.jpg)}
 #glow{background-image:url(glow.jpg);mix-blend-mode:screen;opacity:0;filter:brightness(1.9) saturate(1.1);will-change:opacity}
 #title{position:absolute;left:0;right:0;top:24.4cqw;text-align:center;color:#fff;font-size:5cqw;font-weight:600;letter-spacing:.01em;line-height:7cqw;transition:opacity .25s}
+#title.small{font-size:3.9cqw;font-weight:500}
 #digits{position:absolute;left:50%;top:33.6cqw;width:43cqw;height:12cqw;margin-left:-21.5cqw;box-sizing:border-box;border-radius:3.4cqw;display:flex;justify-content:center;align-items:center;gap:1cqw;
   background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,236,170,.16) 45%,rgba(255,255,255,.10));
   border:.2cqw solid rgba(255,232,160,.6);
@@ -69,8 +70,8 @@ body{display:flex;align-items:center;justify-content:center;
   var GLOW_FADE        = 4500;  // light fades slowly back out
   var AFTER_GLOW       = 1000;  // pause after the glow stops
   var TYPE_SPAN        = 3000;  // code types itself in
-  var SHOW_CODE        = 3000;  // code stays on screen
-  var SHOW_UNLOCKED    = 1200;  // "Phone Unlocked" before the Home Screen
+  var UNLOCK_AFTER     = 1000;  // Home Screen opens this long after the last digit lands
+  var UNLOCKED_AT      = 250;   // "Phone Unlocked" appears this long after the last digit
 
   var $ = function(id){return document.getElementById(id)};
   var lock=$('lock'), home=$('home'), glow=$('glow'), title=$('title');
@@ -195,8 +196,8 @@ body{display:flex;align-items:center;justify-content:center;
     saved.split('').forEach(function(d,i){
       later(function(){flash(d); shown+=d; render(shown)}, i*TYPE_SPAN/3);
     });
-    later(function(){title.textContent='Phone Unlocked'}, TYPE_SPAN+SHOW_CODE);
-    later(unlock, TYPE_SPAN+SHOW_CODE+SHOW_UNLOCKED);
+    later(function(){title.textContent='Phone Unlocked'; title.classList.add('small')}, TYPE_SPAN+UNLOCKED_AT);
+    later(unlock, TYPE_SPAN+UNLOCK_AFTER);
   }
   function unlock(){
     state='home';
@@ -207,7 +208,7 @@ body{display:flex;align-items:center;justify-content:center;
   function reset(){
     timers.forEach(clearTimeout); timers=[];
     state='input'; code=''; saved=''; render('');
-    title.textContent='Enter Passcode';
+    title.textContent='Enter Passcode'; title.classList.remove('small');
     cancelAnimationFrame(glowRaf); glowRaf=0; glow.style.opacity=0; stopFlash(true);
     home.classList.remove('in'); lock.classList.remove('out');
   }
