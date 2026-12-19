@@ -5,7 +5,7 @@ a red-orange border and a glass keypad.
 
 1. Tap in any four digits. They show as numbers in the frosted box, then vanish.
 2. Nothing happens for 12 seconds. The phone's flash starts flickering erratically 2 seconds before the end of that wait.
-3. Red light blooms out of the middle and builds into a wild red and white glow (spinning rays, pulsing white core) behind the glass keypad, then fades slowly back. The flash stops when the glow ends.
+3. The round keys glow white, then fade slowly back. Nothing else on the screen glows. The flash stops when the glow ends.
 4. One second later the code types itself back in over 3 seconds.
 5. "Phone Unlocked" appears, and right after the last digit the border disappears and the screen opens to the Home Screen.
 

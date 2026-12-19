@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Lock Screen App</title>
-<meta name="claude:search" content="A black phone passcode lock screen with a red-orange border and a glass number keypad. Tap in any four digits; they vanish, and after a pause the whole screen erupts in a wild red and white glow, the code types itself back in, and the screen unlocks to a Home Screen. A magic-trick style lock screen prop.">
+<meta name="claude:search" content="A black phone passcode lock screen with a red-orange border and a glass number keypad. Tap in any four digits; they vanish, and after a pause the round keys glow white, the code types itself back in, and the screen unlocks to a Home Screen. A magic-trick style lock screen prop.">
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
 body{display:flex;align-items:center;justify-content:center;
@@ -28,19 +28,6 @@ body{display:flex;align-items:center;justify-content:center;
 <style>
 #lock{transition:opacity .16s linear}
 #lock.out{opacity:0;pointer-events:none}
-/* The glow sits behind the glass keys and digit box. Red light blooms out of the middle,
-   then the whole screen turns red with spinning white and deep-red rays and a pulsing
-   white-hot core. Both layers only change opacity along a smooth curve. */
-#bloom,#flood{position:absolute;inset:0;opacity:0;will-change:opacity;pointer-events:none;overflow:hidden}
-#bloom{background:radial-gradient(ellipse 85% 62% at 50% 47%,#ff1400 0,rgba(255,20,0,.92) 22%,rgba(255,20,0,.55) 48%,rgba(255,20,0,.18) 74%,rgba(255,20,0,0) 100%)}
-#flood{background:#ff1400}
-#flood i{position:absolute;left:50%;top:47%;border-radius:50%;will-change:transform}
-.rays{width:260cqw;height:260cqw;margin:-130cqw 0 0 -130cqw}
-.r1{background:repeating-conic-gradient(rgba(255,255,255,0) 0deg,rgba(255,255,255,.95) 9deg,rgba(255,255,255,0) 20deg,rgba(255,255,255,0) 36deg);animation:spin 7s linear infinite}
-.r2{background:repeating-conic-gradient(rgba(110,0,0,0) 0deg,rgba(110,0,0,.75) 11deg,rgba(110,0,0,0) 24deg,rgba(255,255,255,.55) 33deg,rgba(110,0,0,0) 45deg);animation:spin 5s linear infinite reverse}
-.core{width:170cqw;height:170cqw;margin:-85cqw 0 0 -85cqw;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.95) 16%,rgba(255,225,215,.6) 34%,rgba(255,60,30,.25) 52%,rgba(255,20,0,0) 68%);animation:throb .8s ease-in-out infinite alternate}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes throb{from{transform:scale(.7)}to{transform:scale(1.25)}}
 #title{position:absolute;left:0;right:0;top:13.6cqw;text-align:center;color:#fff;text-shadow:0 .2cqw 1cqw rgba(0,0,0,.45);font-size:5cqw;font-weight:600;letter-spacing:.01em;line-height:7cqw;transition:opacity .25s}
 #digits{position:absolute;left:50%;top:22.6cqw;width:86cqw;height:24cqw;margin-left:-43cqw;box-sizing:border-box;border-radius:6.4cqw;display:flex;justify-content:center;align-items:center;gap:2cqw;
   background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 42%,rgba(255,255,255,.04));
@@ -56,10 +43,10 @@ body{display:flex;align-items:center;justify-content:center;
   border:.25cqw solid rgba(255,255,255,.55);
   -webkit-backdrop-filter:blur(1.4cqw) saturate(1.3);backdrop-filter:blur(1.4cqw) saturate(1.3);
   box-shadow:inset 0 .4cqw 1.2cqw rgba(255,255,255,.3),inset 0 -1.2cqw 2.2cqw rgba(255,255,255,.05)}
-/* during the glow each round key lights up in pure white */
+/* the glow: only the round keys light up, in pure white; nothing else on the screen changes */
 .key::before{content:"";position:absolute;inset:-.25cqw;border-radius:50%;pointer-events:none;opacity:var(--kg,0);
-  background:radial-gradient(circle,rgba(255,255,255,.72) 0,rgba(255,255,255,.6) 60%,rgba(255,255,255,.8) 100%);
-  box-shadow:0 0 3.2cqw 1cqw rgba(255,255,255,.9),0 0 7cqw 2.4cqw rgba(255,255,255,.45)}
+  background:radial-gradient(circle,rgba(255,255,255,.86) 0,rgba(255,255,255,.8) 60%,rgba(255,255,255,.95) 100%);
+  box-shadow:0 0 3.4cqw 1.1cqw rgba(255,255,255,.95),0 0 8cqw 2.6cqw rgba(255,255,255,.5)}
 .key b,.key i{position:relative}
 .key::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;opacity:0;transition:opacity .35s ease-out}
 .key.down::after{opacity:.4;transition:none}
@@ -73,8 +60,6 @@ body{display:flex;align-items:center;justify-content:center;
 #cancel{position:absolute;left:62cqw;top:158.8cqw;width:31cqw;height:12cqw;background:none;border:0;padding:0;outline:none}
 </style>
 <div class="layer" id="lock">
-  <div id="bloom"></div>
-  <div id="flood"><i class="rays r1"></i><i class="rays r2"></i><i class="core"></i></div>
   <div id="title">Enter Passcode</div>
   <div id="digits" aria-live="off"><span></span><span></span><span></span><span></span></div>
   <div id="keys"></div>
@@ -100,8 +85,8 @@ body{display:flex;align-items:center;justify-content:center;
   // Timing, in milliseconds
   var HOLD_AFTER_ENTRY = 12000; // nothing happens
   var FLASH_LEAD       = 2000;  // flash starts flickering this long before the glow, and stops when the glow ends
-  var FLOOD            = 1;     // peak brightness of the glow (1 = full strength)
-  var GLOW_RAMP        = 2500;  // screen fills with light
+  var FLOOD            = 1;     // peak brightness of the key glow (1 = full strength)
+  var GLOW_RAMP        = 2500;  // keys fill with white light
   var GLOW_HOLD        = 2000;  // stay at full brightness
   var GLOW_FADE        = 4500;  // light fades slowly back out
   var AFTER_GLOW       = 1000;  // pause after the glow stops
@@ -110,7 +95,7 @@ body{display:flex;align-items:center;justify-content:center;
   var UNLOCKED_AT      = 0;     // "Phone Unlocked" appears this long after the last digit
 
   var $ = function(id){return document.getElementById(id)};
-  var lock=$('lock'), home=$('home'), flood=$('flood'), bloom=$('bloom'), title=$('title'), frame=$('frame');
+  var lock=$('lock'), home=$('home'), title=$('title'), frame=$('frame');
   var slots=[].slice.call($('digits').children);
   var keysEl=$('keys'), keyBy={};
   var LETTERS={2:'ABC',3:'DEF',4:'GHI',5:'JKL',6:'MNO',7:'PQRS',8:'TUV',9:'WXYZ'};
@@ -225,13 +210,11 @@ body{display:flex;align-items:center;justify-content:center;
     var t0=performance.now(), total=GLOW_RAMP+GLOW_HOLD+GLOW_FADE;
     (function frame(now){
       var t=now-t0, env;
-      if(t>=total){flood.style.opacity=0; bloom.style.opacity=0; keysEl.style.setProperty('--kg',0); glowRaf=0; return}
+      if(t>=total){keysEl.style.setProperty('--kg',0); glowRaf=0; return}
       if(t<GLOW_RAMP) env=ease(t/GLOW_RAMP);
       else if(t<GLOW_RAMP+GLOW_HOLD) env=1;
       else env=1-ease((t-GLOW_RAMP-GLOW_HOLD)/GLOW_FADE);
-      bloom.style.opacity=(ease(env/0.7)*FLOOD).toFixed(3);            // soft light from the middle first
-      flood.style.opacity=(ease((env-0.25)/0.75)*FLOOD).toFixed(3);
-      keysEl.style.setProperty('--kg',ease(env).toFixed(3));        // keys glow white    // then the whole screen
+      keysEl.style.setProperty('--kg',(env*FLOOD).toFixed(3));   // only the round keys glow
       glowRaf=requestAnimationFrame(frame);
     })(t0);
     later(function(){stopFlash(false)},total);   // flash stops as the glow ends
@@ -256,7 +239,7 @@ body{display:flex;align-items:center;justify-content:center;
     timers.forEach(clearTimeout); timers=[];
     state='input'; code=''; saved=''; render('');
     title.textContent='Enter Passcode';
-    cancelAnimationFrame(glowRaf); glowRaf=0; flood.style.opacity=0; bloom.style.opacity=0; keysEl.style.setProperty('--kg',0); stopFlash(true);
+    cancelAnimationFrame(glowRaf); glowRaf=0; keysEl.style.setProperty('--kg',0); stopFlash(true);
     home.classList.remove('in'); lock.classList.remove('out'); frame.classList.remove('off');
   }
 
