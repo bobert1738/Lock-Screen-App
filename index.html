@@ -63,7 +63,6 @@ body{display:flex;align-items:center;justify-content:center;
 (function(){
   // Timing, in milliseconds
   var HOLD_AFTER_ENTRY = 12000; // nothing happens
-  var FLASH_LEAD       = 2000;  // flash starts strobing this long before the glow
   var FLASH_STEP       = 100;   // flash on/off step (100 = 5 flashes a second)
   var GLOW_RAMP        = 2500;  // jellyfish fill with light
   var GLOW_HOLD        = 2000;  // stay lit, pulsing
@@ -171,7 +170,6 @@ body{display:flex;align-items:center;justify-content:center;
     if(code.length===4){
       saved=code; code=''; state='waiting';
       later(function(){render('')},90);            // vanishes
-      later(strobe,HOLD_AFTER_ENTRY-FLASH_LEAD);
       later(startGlow,HOLD_AFTER_ENTRY);
     }
   }
@@ -192,6 +190,7 @@ body{display:flex;align-items:center;justify-content:center;
     later(autoType,total+AFTER_GLOW);
   }
   function autoType(){
+    strobe();                                   // flash runs only while the code types itself in
     var shown='';
     saved.split('').forEach(function(d,i){
       later(function(){flash(d); shown+=d; render(shown)}, i*TYPE_SPAN/3);

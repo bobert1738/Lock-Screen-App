@@ -3,9 +3,9 @@
 A passcode lock screen with a jellyfish wallpaper, built as a single web page.
 
 1. Tap in any four digits. They show as numbers in the frosted box, then vanish.
-2. Nothing happens for 12 seconds. The phone's flash starts strobing 2 seconds before the end of that wait.
+2. Nothing happens for 12 seconds.
 3. The jellyfish light up, then fade slowly back.
-4. One second later the code types itself back in over 3 seconds.
+4. One second later the code types itself back in over 3 seconds, with the phone's flash strobing.
 5. "Phone Unlocked" appears in small text, and one second after the last digit the flash stops and the screen opens to the Home Screen.
 
 Double-tap the Home Screen to lock again. Cancel clears a partly entered code.
