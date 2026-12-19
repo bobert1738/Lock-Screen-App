@@ -1,11 +1,11 @@
 # Lock Screen App
 
-A Halloween passcode lock screen, built as a single web page: black background,
-small orange pumpkins, cobweb corners and a glass keypad.
+A passcode lock screen, built as a single web page: black background,
+a red-orange border and a glass keypad.
 
 1. Tap in any four digits. They show as numbers in the frosted box, then vanish.
 2. Nothing happens for 12 seconds. The phone's flash starts flickering erratically 1 second before the end of that wait.
-3. The pumpkins light up and an orange glow fills the screen, then fades slowly back. The flash stops when the glow ends.
+3. The whole screen glows up to full white, then fades slowly back. The flash stops when the glow ends.
 4. One second later the code types itself back in over 3 seconds.
 5. "Phone Unlocked" appears, and right after the last digit the border disappears and the screen opens to the Home Screen.
 

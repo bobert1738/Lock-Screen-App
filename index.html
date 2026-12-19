@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Lock Screen App</title>
-<meta name="claude:search" content="A phone passcode lock screen in black with small orange pumpkins, an art deco red-orange border and a glass number keypad. Tap in any four digits; they vanish, and after a pause the pumpkins light up, the code types itself back in, and the screen unlocks to a Home Screen. A Halloween magic-trick style lock screen prop.">
+<meta name="claude:search" content="A black phone passcode lock screen with a red-orange border and a glass number keypad. Tap in any four digits; they vanish, and after a pause the whole screen glows bright white, the code types itself back in, and the screen unlocks to a Home Screen. A magic-trick style lock screen prop.">
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
 body{display:flex;align-items:center;justify-content:center;
@@ -28,12 +28,6 @@ body{display:flex;align-items:center;justify-content:center;
 <style>
 #lock{transition:opacity .16s linear}
 #lock.out{opacity:0;pointer-events:none}
-#flood{opacity:0;will-change:opacity;pointer-events:none;background:radial-gradient(75% 60% at 50% 46%,rgba(255,59,48,.5),rgba(255,59,48,.2) 50%,rgba(255,59,48,0) 100%)}
-#glow{opacity:0;will-change:opacity;pointer-events:none}
-.pk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#ff3b30}
-#pkHalo{filter:blur(2.2cqw) brightness(1.5)}
-#pkHalo2{filter:blur(6cqw) brightness(1.4)}
-#pkHot{color:#ffc061}
 #title{position:absolute;left:0;right:0;top:13.6cqw;text-align:center;color:#fff;font-size:5cqw;font-weight:600;letter-spacing:.01em;line-height:7cqw;transition:opacity .25s}
 #digits{position:absolute;left:50%;top:22.6cqw;width:86cqw;height:24cqw;margin-left:-43cqw;box-sizing:border-box;border-radius:6.4cqw;display:flex;justify-content:center;align-items:center;gap:2cqw;
   background:linear-gradient(160deg,rgba(255,255,255,.24),rgba(255,255,255,.10) 45%,rgba(255,255,255,.07));
@@ -59,34 +53,6 @@ body{display:flex;align-items:center;justify-content:center;
 #cancel{position:absolute;left:62cqw;top:158.8cqw;width:31cqw;height:12cqw;background:none;border:0;padding:0;outline:none}
 </style>
 <div class="layer" id="lock">
-  <div class="layer" id="flood"></div>
-  <svg style="position:absolute;width:0;height:0" aria-hidden="true">
-    <defs>
-      <g id="pumpkin">
-        <path fill="currentColor" d="M45 25q-1-13 11-19l6 7q-7 4-7 12Z"/>
-        <ellipse fill="currentColor" cx="50" cy="56" rx="44" ry="32"/>
-        <g fill="none" stroke="#000" stroke-width="2.6">
-          <ellipse cx="50" cy="56" rx="13" ry="32"/>
-          <ellipse cx="50" cy="56" rx="29" ry="32"/>
-        </g>
-      </g>
-      <g id="patch">
-        <use href="#pumpkin" transform="translate(176 104) rotate(-8) scale(.5) translate(-50 -50)"/>
-        <use href="#pumpkin" transform="translate(580 108) rotate(10) scale(.42) translate(-50 -50)"/>
-        <use href="#pumpkin" transform="translate(52 760) rotate(7) scale(.42) translate(-50 -50)"/>
-        <use href="#pumpkin" transform="translate(700 580) rotate(-9) scale(.4) translate(-50 -50)"/>
-        <use href="#pumpkin" transform="translate(196 1040) rotate(-6) scale(.5) translate(-50 -50)"/>
-        <use href="#pumpkin" transform="translate(566 1050) rotate(8) scale(.6) translate(-50 -50)"/>
-        <use href="#pumpkin" transform="translate(375 1270) rotate(-4) scale(.56) translate(-50 -50)"/>
-      </g>
-    </defs>
-  </svg>
-  <div class="layer" id="glow">
-    <svg class="pk" id="pkHalo2" viewBox="0 0 750 1334" aria-hidden="true"><use href="#patch"/></svg>
-    <svg class="pk" id="pkHalo" viewBox="0 0 750 1334" aria-hidden="true"><use href="#patch"/></svg>
-  </div>
-  <svg class="pk" id="pumpkins" viewBox="0 0 750 1334" aria-hidden="true"><use href="#patch"/></svg>
-  <svg class="pk" id="pkHot" viewBox="0 0 750 1334" aria-hidden="true" style="opacity:0"><use href="#patch"/></svg>
   <div id="title">Enter Passcode</div>
   <div id="digits" aria-live="off"><span></span><span></span><span></span><span></span></div>
   <div id="keys"></div>
@@ -98,22 +64,19 @@ body{display:flex;align-items:center;justify-content:center;
 
 <style>
 /* Frame in the screen-recording red-orange: top as thick as the recording bar (40 of 750),
-   thin sides and bottom, cobweb corners. Hidden the moment the phone unlocks. */
+   thin sides and bottom. Hidden the moment the phone unlocks. */
 #frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;color:#ff3b30}
 #frame.off{display:none}
 </style>
 <svg id="frame" viewBox="0 0 750 1334" aria-hidden="true">
-  <defs>
-    <g id="web" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M0 0L112.0 0.0 M0 0L94.0 34.2 M0 0L81.9 76.4 M0 0L39.9 89.5 M0 0L0.0 112.0 M29.1 0.0Q21.7 3.8 24.4 8.9 M24.4 8.9Q18.8 11.5 21.3 19.9 M21.3 19.9Q12.7 17.8 10.4 23.3 M10.4 23.3Q4.5 21.4 0.0 29.1 M53.8 0.0Q40.1 7.1 45.1 16.4 M45.1 16.4Q34.7 21.3 39.3 36.7 M39.3 36.7Q23.4 32.8 19.1 43.0 M19.1 43.0Q8.4 39.4 0.0 53.8 M79.5 0.0Q59.3 10.5 66.7 24.3 M66.7 24.3Q51.3 31.5 58.2 54.2 M58.2 54.2Q34.6 48.6 28.3 63.6 M28.3 63.6Q12.4 58.3 0.0 79.5 M104.2 0.0Q77.7 13.7 87.4 31.8 M87.4 31.8Q67.2 41.2 76.2 71.0 M76.2 71.0Q45.4 63.6 37.1 83.3 M37.1 83.3Q16.2 76.4 0.0 104.2"/>
-    </g>
-  </defs>
   <path fill="currentColor" d="M0 0H750V1334H0ZM6 40V1328H744V40Z" fill-rule="evenodd"/>
-  <use href="#web" transform="translate(6 40)"/>
-  <use href="#web" transform="translate(744 40) scale(-1 1)"/>
-  <use href="#web" transform="translate(6 1328) scale(1 -1)"/>
-  <use href="#web" transform="translate(744 1328) scale(-1 -1)"/>
 </svg>
+
+<style>
+/* the glow: the whole screen fills with white light, on top of everything */
+#flood{position:absolute;inset:0;background:#fff;opacity:0;will-change:opacity;pointer-events:none;z-index:6}
+</style>
+<div id="flood"></div>
 
 </div>
 <script>
@@ -121,9 +84,9 @@ body{display:flex;align-items:center;justify-content:center;
   // Timing, in milliseconds
   var HOLD_AFTER_ENTRY = 12000; // nothing happens
   var FLASH_LEAD       = 1000;  // flash starts flickering this long before the glow, and stops when the glow ends
-  var FLOOD            = 1;     // strength of the orange light that fills the screen (0 to 1)
-  var GLOW_RAMP        = 2500;  // pumpkins fill with light
-  var GLOW_HOLD        = 2000;  // stay lit, pulsing
+  var FLOOD            = 1;     // peak brightness of the glow (1 = the whole screen pure white)
+  var GLOW_RAMP        = 2500;  // screen fills with light
+  var GLOW_HOLD        = 2000;  // stay at full brightness
   var GLOW_FADE        = 4500;  // light fades slowly back out
   var AFTER_GLOW       = 1000;  // pause after the glow stops
   var TYPE_SPAN        = 3000;  // code types itself in
@@ -131,9 +94,9 @@ body{display:flex;align-items:center;justify-content:center;
   var UNLOCKED_AT      = 0;     // "Phone Unlocked" appears this long after the last digit
 
   var $ = function(id){return document.getElementById(id)};
-  var lock=$('lock'), home=$('home'), glow=$('glow'), flood=$('flood'), title=$('title'), frame=$('frame');
+  var lock=$('lock'), home=$('home'), flood=$('flood'), title=$('title'), frame=$('frame');
   var slots=[].slice.call($('digits').children);
-  var keysEl=$('keys'), keyBy={}, hot=$('pkHot');
+  var keysEl=$('keys'), keyBy={};
   var LETTERS={2:'ABC',3:'DEF',4:'GHI',5:'JKL',6:'MNO',7:'PQRS',8:'TUV',9:'WXYZ'};
   // key centres on the 750 x 1334 layout
   var cols=[169,375,581], rows=[487,663,838,1015];
@@ -246,14 +209,11 @@ body{display:flex;align-items:center;justify-content:center;
     var t0=performance.now(), total=GLOW_RAMP+GLOW_HOLD+GLOW_FADE;
     (function frame(now){
       var t=now-t0, env;
-      if(t>=total){glow.style.opacity=0; flood.style.opacity=0; hot.style.opacity=0; glowRaf=0; return}
+      if(t>=total){flood.style.opacity=0; glowRaf=0; return}
       if(t<GLOW_RAMP) env=ease(t/GLOW_RAMP);
       else if(t<GLOW_RAMP+GLOW_HOLD) env=1;
       else env=1-ease((t-GLOW_RAMP-GLOW_HOLD)/GLOW_FADE);
-      var breathe=1-0.14*(0.5-0.5*Math.cos(Math.max(0,t-GLOW_RAMP)/1700*2*Math.PI));
-      glow.style.opacity=(env*breathe).toFixed(3);
-      flood.style.opacity=(env*breathe*FLOOD).toFixed(3);
-      hot.style.opacity=(env*breathe*0.85).toFixed(3);
+      flood.style.opacity=(env*FLOOD).toFixed(3);
       glowRaf=requestAnimationFrame(frame);
     })(t0);
     later(function(){stopFlash(false)},total);   // flash stops as the glow ends
@@ -278,7 +238,7 @@ body{display:flex;align-items:center;justify-content:center;
     timers.forEach(clearTimeout); timers=[];
     state='input'; code=''; saved=''; render('');
     title.textContent='Enter Passcode';
-    cancelAnimationFrame(glowRaf); glowRaf=0; glow.style.opacity=0; flood.style.opacity=0; hot.style.opacity=0; stopFlash(true);
+    cancelAnimationFrame(glowRaf); glowRaf=0; flood.style.opacity=0; stopFlash(true);
     home.classList.remove('in'); lock.classList.remove('out'); frame.classList.remove('off');
   }
 
