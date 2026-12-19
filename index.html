@@ -30,20 +30,26 @@ body{display:flex;align-items:center;justify-content:center;
 #lock.out{opacity:0;pointer-events:none}
 #title{position:absolute;left:0;right:0;top:13.6cqw;text-align:center;color:#fff;text-shadow:0 .2cqw 1cqw rgba(0,0,0,.45);font-size:5cqw;font-weight:600;letter-spacing:.01em;line-height:7cqw;transition:opacity .25s}
 #digits{position:absolute;left:50%;top:22.6cqw;width:86cqw;height:24cqw;margin-left:-43cqw;box-sizing:border-box;border-radius:6.4cqw;display:flex;justify-content:center;align-items:center;gap:2cqw;
-  background:linear-gradient(175deg,rgba(255,255,255,.2),rgba(255,255,255,0) 38%,rgba(90,50,0,.14)),url(box.jpg) center/100% 100%;
+  background:linear-gradient(178deg,rgba(255,255,255,.12),rgba(255,255,255,0) 40%),radial-gradient(120% 120% at 50% 32%,rgba(255,246,210,.36) 0,rgba(255,236,170,.24) 48%,rgba(255,226,140,.30) 100%),#000;
   border:.27cqw solid rgba(246,214,104,.95);
-  box-shadow:inset 0 0 1.6cqw rgba(255,240,170,.35)}
-#digits span{width:17.2cqw;text-align:center;color:#fff;font-size:14.8cqw;font-weight:700;line-height:24cqw;text-shadow:0 .2cqw 1.2cqw rgba(70,40,0,.55)}
+  box-shadow:inset 0 0 1.8cqw rgba(255,240,170,.28)}
+#digits span{width:17.2cqw;text-align:center;color:#fff;font-size:14.8cqw;font-weight:700;line-height:24cqw;text-shadow:0 .2cqw 1cqw rgba(0,0,0,.45)}
 #note{position:absolute;left:6cqw;right:6cqw;top:148cqw;text-align:center;color:#fff;font-size:3.6cqw;font-weight:500;text-shadow:0 0 1cqw #000;opacity:0;transition:opacity .3s;pointer-events:none}
 #note.show{opacity:.95}
 .key{position:absolute;width:20cqw;height:20cqw;margin:-10cqw 0 0 -10cqw;box-sizing:border-box;border-radius:50%;padding:0;cursor:pointer;outline:none;
   display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:inherit;
-  border:0;background-color:#000;background-image:url(keys.jpg);background-repeat:no-repeat;background-size:101.99cqw 40.79cqw}
+  background:linear-gradient(178deg,rgba(255,255,255,.14),rgba(255,255,255,0) 45%),radial-gradient(120% 120% at 50% 32%,rgba(255,246,210,.36) 0,rgba(255,236,170,.24) 48%,rgba(255,226,140,.30) 100%),#000;
+  border:.27cqw solid rgba(246,214,104,.95);
+  box-shadow:inset 0 0 1.6cqw rgba(255,240,170,.3)}
+.key b{position:relative;font-size:10cqw;font-weight:800;line-height:10cqw;margin-top:-.4cqw;text-shadow:0 .2cqw .8cqw rgba(0,0,0,.3)}
+.key i{position:relative;font-style:normal;font-size:2.55cqw;font-weight:800;letter-spacing:.4cqw;line-height:3cqw;height:3cqw;margin-right:-.4cqw}
+.key.zero b{margin-top:0}
+.key.zero i{display:none}
 /* the glow: only the round keys light up, in pure white; nothing else on the screen changes */
-.key::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:var(--kg,0);
+.key::before{content:"";position:absolute;inset:-.27cqw;border-radius:50%;pointer-events:none;opacity:var(--kg,0);
   background:radial-gradient(circle,rgba(255,255,255,.86) 0,rgba(255,255,255,.8) 60%,rgba(255,255,255,.95) 100%);
   box-shadow:0 0 3.4cqw 1.1cqw rgba(255,255,255,.95),0 0 8cqw 2.6cqw rgba(255,255,255,.5)}
-.key::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;opacity:0;transition:opacity .35s ease-out}
+.key::after{content:"";position:absolute;inset:-.27cqw;border-radius:50%;background:#fff;opacity:0;transition:opacity .35s ease-out}
 .key.down::after{opacity:.4;transition:none}
 .txt{color:#fff;text-shadow:0 .2cqw 1cqw rgba(0,0,0,.45);font-family:inherit;font-size:4.6cqw;font-weight:400;cursor:pointer}
 #cam{position:absolute;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none}
@@ -89,12 +95,13 @@ body{display:flex;align-items:center;justify-content:center;
   var lock=$('lock'), home=$('home'), title=$('title'), frame=$('frame');
   var slots=[].slice.call($('digits').children);
   var keysEl=$('keys'), keyBy={};
+  var LETTERS={2:'ABC',3:'DEF',4:'GHI',5:'JKL',6:'MNO',7:'PQRS',8:'TUV',9:'WXYZ'};
   // key centres on the 750 x 1334 layout
   var cols=[169,375,581], rows=[487,663,838,1015];
   [[1,0,0],[2,1,0],[3,2,0],[4,0,1],[5,1,1],[6,2,1],[7,0,2],[8,1,2],[9,2,2],[0,1,3]].forEach(function(k){
     var b=document.createElement('button');
     b.className='key'+(k[0]===0?' zero':''); b.setAttribute('aria-label',k[0]);
-    b.style.backgroundPosition=(-(k[0]%5)*20.397-0.199)+'cqw '+(-Math.floor(k[0]/5)*20.397-0.199)+'cqw';   // this key's glass circle in keys.jpg
+    b.innerHTML='<b>'+k[0]+'</b><i>'+(LETTERS[k[0]]||'&nbsp;')+'</i>';
     b.style.left=(cols[k[1]]/7.5)+'cqw'; b.style.top=(rows[k[2]]/7.5)+'cqw';
     b.addEventListener('pointerdown',function(e){e.preventDefault(); if(state==='input') press(k[0])});
     keysEl.appendChild(b); keyBy[k[0]]=b;
@@ -243,7 +250,7 @@ body{display:flex;align-items:center;justify-content:center;
   });
   document.addEventListener('contextmenu',function(e){e.preventDefault()});
   document.addEventListener('gesturestart',function(e){e.preventDefault()});
-  ['keys.jpg','box.jpg','home.jpg'].forEach(function(s){var i=new Image(); i.src=s});
+  ['home.jpg'].forEach(function(s){var i=new Image(); i.src=s});
 })();
 </script>
 </body>
