@@ -4,8 +4,8 @@ A passcode lock screen, built as a single web page: black background,
 a red-orange border and a glass keypad.
 
 1. Tap in any four digits. They show as numbers in the frosted box, then vanish.
-2. Nothing happens for 12 seconds. The phone's flash starts flickering erratically 1 second before the end of that wait.
-3. Light blooms out of the middle of the screen and spreads to full white, then fades slowly back the same way. The flash stops when the glow ends.
+2. Nothing happens for 12 seconds. The phone's flash starts flickering erratically 2 seconds before the end of that wait.
+3. Light blooms out of the middle of the screen and spreads to solid red, then fades slowly back the same way. The flash stops when the glow ends.
 4. One second later the code types itself back in over 3 seconds.
 5. "Phone Unlocked" appears, and right after the last digit the border disappears and the screen opens to the Home Screen.
 

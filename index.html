@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Lock Screen App</title>
-<meta name="claude:search" content="A black phone passcode lock screen with a red-orange border and a glass number keypad. Tap in any four digits; they vanish, and after a pause the whole screen glows bright white, the code types itself back in, and the screen unlocks to a Home Screen. A magic-trick style lock screen prop.">
+<meta name="claude:search" content="A black phone passcode lock screen with a red-orange border and a glass number keypad. Tap in any four digits; they vanish, and after a pause the whole screen glows bright red, the code types itself back in, and the screen unlocks to a Home Screen. A magic-trick style lock screen prop.">
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
 body{display:flex;align-items:center;justify-content:center;
@@ -74,11 +74,11 @@ body{display:flex;align-items:center;justify-content:center;
 
 <style>
 /* The glow, on top of everything. Light first blooms softly out of the middle of the
-   black background, then spreads until the whole screen is pure white. Both layers
+   black background, then spreads until the whole screen is solid red. Both layers
    only ever change opacity along a smooth curve, so nothing starts or stops abruptly. */
 #bloom,#flood{position:absolute;inset:0;opacity:0;will-change:opacity;pointer-events:none;z-index:6}
-#bloom{background:radial-gradient(ellipse 85% 62% at 50% 47%,#fff 0,rgba(255,255,255,.92) 22%,rgba(255,255,255,.55) 48%,rgba(255,255,255,.18) 74%,rgba(255,255,255,0) 100%)}
-#flood{background:#fff}
+#bloom{background:radial-gradient(ellipse 85% 62% at 50% 47%,#ff1400 0,rgba(255,20,0,.92) 22%,rgba(255,20,0,.55) 48%,rgba(255,20,0,.18) 74%,rgba(255,20,0,0) 100%)}
+#flood{background:#ff1400}
 </style>
 <div id="bloom"></div>
 <div id="flood"></div>
@@ -88,8 +88,8 @@ body{display:flex;align-items:center;justify-content:center;
 (function(){
   // Timing, in milliseconds
   var HOLD_AFTER_ENTRY = 12000; // nothing happens
-  var FLASH_LEAD       = 1000;  // flash starts flickering this long before the glow, and stops when the glow ends
-  var FLOOD            = 1;     // peak brightness of the glow (1 = the whole screen pure white)
+  var FLASH_LEAD       = 2000;  // flash starts flickering this long before the glow, and stops when the glow ends
+  var FLOOD            = 1;     // peak brightness of the glow (1 = the whole screen solid red)
   var GLOW_RAMP        = 2500;  // screen fills with light
   var GLOW_HOLD        = 2000;  // stay at full brightness
   var GLOW_FADE        = 4500;  // light fades slowly back out
