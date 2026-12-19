@@ -17,7 +17,7 @@ for the camera, blinks the flash twice and says why if it can't. The flicker is 
 ## Files
 
 - `index.html` – the app (timings are at the top of the script)
-- `lock.jpg` – lock screen wallpaper and keypad
+- `lock.jpg` – lock screen wallpaper (jellyfish on black) and keypad
 - `glow.jpg` – light layer for the jellyfish glow
 - `lit.jpg` – brightened wallpaper for the whole-screen glow
 - `home.jpg` – Home Screen shown after unlocking
