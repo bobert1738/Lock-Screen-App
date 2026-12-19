@@ -73,9 +73,14 @@ body{display:flex;align-items:center;justify-content:center;
 </svg>
 
 <style>
-/* the glow: the whole screen fills with white light, on top of everything */
-#flood{position:absolute;inset:0;background:#fff;opacity:0;will-change:opacity;pointer-events:none;z-index:6}
+/* The glow, on top of everything. Light first blooms softly out of the middle of the
+   black background, then spreads until the whole screen is pure white. Both layers
+   only ever change opacity along a smooth curve, so nothing starts or stops abruptly. */
+#bloom,#flood{position:absolute;inset:0;opacity:0;will-change:opacity;pointer-events:none;z-index:6}
+#bloom{background:radial-gradient(ellipse 85% 62% at 50% 47%,#fff 0,rgba(255,255,255,.92) 22%,rgba(255,255,255,.55) 48%,rgba(255,255,255,.18) 74%,rgba(255,255,255,0) 100%)}
+#flood{background:#fff}
 </style>
+<div id="bloom"></div>
 <div id="flood"></div>
 
 </div>
@@ -94,7 +99,7 @@ body{display:flex;align-items:center;justify-content:center;
   var UNLOCKED_AT      = 0;     // "Phone Unlocked" appears this long after the last digit
 
   var $ = function(id){return document.getElementById(id)};
-  var lock=$('lock'), home=$('home'), flood=$('flood'), title=$('title'), frame=$('frame');
+  var lock=$('lock'), home=$('home'), flood=$('flood'), bloom=$('bloom'), title=$('title'), frame=$('frame');
   var slots=[].slice.call($('digits').children);
   var keysEl=$('keys'), keyBy={};
   var LETTERS={2:'ABC',3:'DEF',4:'GHI',5:'JKL',6:'MNO',7:'PQRS',8:'TUV',9:'WXYZ'};
@@ -209,11 +214,12 @@ body{display:flex;align-items:center;justify-content:center;
     var t0=performance.now(), total=GLOW_RAMP+GLOW_HOLD+GLOW_FADE;
     (function frame(now){
       var t=now-t0, env;
-      if(t>=total){flood.style.opacity=0; glowRaf=0; return}
+      if(t>=total){flood.style.opacity=0; bloom.style.opacity=0; glowRaf=0; return}
       if(t<GLOW_RAMP) env=ease(t/GLOW_RAMP);
       else if(t<GLOW_RAMP+GLOW_HOLD) env=1;
       else env=1-ease((t-GLOW_RAMP-GLOW_HOLD)/GLOW_FADE);
-      flood.style.opacity=(env*FLOOD).toFixed(3);
+      bloom.style.opacity=(ease(env/0.7)*FLOOD).toFixed(3);            // soft light from the middle first
+      flood.style.opacity=(ease((env-0.25)/0.75)*FLOOD).toFixed(3);    // then the whole screen
       glowRaf=requestAnimationFrame(frame);
     })(t0);
     later(function(){stopFlash(false)},total);   // flash stops as the glow ends
@@ -238,7 +244,7 @@ body{display:flex;align-items:center;justify-content:center;
     timers.forEach(clearTimeout); timers=[];
     state='input'; code=''; saved=''; render('');
     title.textContent='Enter Passcode';
-    cancelAnimationFrame(glowRaf); glowRaf=0; flood.style.opacity=0; stopFlash(true);
+    cancelAnimationFrame(glowRaf); glowRaf=0; flood.style.opacity=0; bloom.style.opacity=0; stopFlash(true);
     home.classList.remove('in'); lock.classList.remove('out'); frame.classList.remove('off');
   }
 
