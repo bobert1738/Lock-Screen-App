@@ -59,6 +59,12 @@ body{display:flex;align-items:center;justify-content:center;
   <video id="cam" playsinline muted autoplay></video>
 </div>
 
+<style>
+/* thin frame in the screen-recording red-orange: sides and bottom only, none on top */
+#frame{position:absolute;inset:0;box-sizing:border-box;border:0 solid #ff3b30;border-width:0 .8cqw .8cqw;pointer-events:none;z-index:5}
+</style>
+<div id="frame"></div>
+
 </div>
 <script>
 (function(){
