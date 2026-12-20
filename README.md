@@ -6,7 +6,7 @@ a red-orange border and a glass keypad.
 1. Tap in any four digits. They show as numbers in the frosted box, then vanish.
 2. Nothing happens for 14 seconds. The phone's flash starts flickering erratically 2 seconds before the end of that wait.
 3. The white parts of the wallpaper (the surf and glints on the water) glow, then fade slowly back. The flash stops when the glow ends.
-4. During the last 3 seconds of the glow the code types itself back in, its last digit landing as the flash stops.
+4. Half a second into the glow the code starts typing itself back in over 3 seconds, its last digit landing as the flash stops.
 5. "Phone Unlocked" appears, and right after the last digit the border disappears and the screen opens to the Home Screen.
 
 Double-tap the Home Screen to lock again. Cancel clears a partly entered code.
