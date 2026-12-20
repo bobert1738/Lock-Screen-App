@@ -75,7 +75,7 @@ body{display:flex;align-items:center;justify-content:center;
 (function(){
   // Timing, in milliseconds
   var HOLD_AFTER_ENTRY = 14000; // nothing happens
-  var FLASH_LEAD       = 2000;  // flash starts flickering this long before the glow, and stops when the glow ends
+  var FLASH_LEAD       = -2000; // flash starts this long before the glow (negative = after the glow has begun); it stops when the glow ends
   var FLOOD            = 1;     // peak brightness of the glow (1 = full strength)
   var GLOW_RAMP        = 1200;  // white parts of the photo fill with light
   var GLOW_HOLD        = 800;   // stay at full brightness
