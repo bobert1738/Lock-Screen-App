@@ -74,12 +74,12 @@ body{display:flex;align-items:center;justify-content:center;
 <script>
 (function(){
   // Timing, in milliseconds
-  var HOLD_AFTER_ENTRY = 14000; // nothing happens
+  var HOLD_AFTER_ENTRY = 10000; // nothing happens
   var FLASH_LEAD       = -2000; // flash starts this long before the glow (negative = after the glow has begun); it stops when the glow ends
   var FLOOD            = 1;     // peak brightness of the glow (1 = full strength)
-  var GLOW_RAMP        = 1200;  // white parts of the photo fill with light
-  var GLOW_HOLD        = 800;   // stay at full brightness
-  var GLOW_FADE        = 1500;  // light fades slowly back out
+  var GLOW_RAMP        = 2500;  // white parts of the photo fill with light
+  var GLOW_HOLD        = 1500;  // stay at full brightness
+  var GLOW_FADE        = 3500;  // light fades slowly back out
   var TYPE_SPAN        = 3000;  // code types itself in
   var UNLOCK_AFTER     = 250;   // Home Screen opens this long after the last digit lands
   var UNLOCKED_AT      = 0;     // "Phone Unlocked" appears this long after the last digit
