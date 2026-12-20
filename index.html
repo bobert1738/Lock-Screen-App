@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Lock Screen App</title>
-<meta name="claude:search" content="A phone passcode lock screen with a dark ocean shoreline wallpaper, a red-orange border and glass number keys. Tap in any four digits; they vanish, and after a pause the round keys glow white, the code types itself back in, and the screen unlocks to a Home Screen. A magic-trick style lock screen prop.">
+<meta name="claude:search" content="A phone passcode lock screen with a dark ocean shoreline wallpaper, a red-orange border and glass number keys. Tap in any four digits; they vanish, and after a pause the white surf in the photo glows, the code types itself back in, and the screen unlocks to a Home Screen. A magic-trick style lock screen prop.">
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
 body{display:flex;align-items:center;justify-content:center;
@@ -29,6 +29,8 @@ body{display:flex;align-items:center;justify-content:center;
 #lock{transition:opacity .16s linear}
 #lock.out{opacity:0;pointer-events:none}
 #wall{background-image:url(wall.jpg)}
+/* the glow: only the white parts of the photo (the surf and glints on the water) light up */
+#glow{background-image:url(glow.jpg);mix-blend-mode:screen;opacity:0;will-change:opacity;pointer-events:none}
 #title{position:absolute;left:0;right:0;top:13.6cqw;text-align:center;color:#fff;text-shadow:0 .2cqw 1cqw rgba(0,0,0,.45);font-size:5cqw;font-weight:600;letter-spacing:.01em;line-height:7cqw;transition:opacity .25s}
 #digits{position:absolute;left:50%;top:22.6cqw;width:86cqw;height:24cqw;margin-left:-43cqw;box-sizing:border-box;border-radius:6.4cqw;display:flex;justify-content:center;align-items:center;gap:2cqw;
   background:linear-gradient(165deg,rgba(255,255,255,.20),rgba(255,255,255,.10) 45%,rgba(255,255,255,.07));
@@ -39,10 +41,6 @@ body{display:flex;align-items:center;justify-content:center;
 #note{position:absolute;left:6cqw;right:6cqw;top:148cqw;text-align:center;color:#fff;font-size:3.6cqw;font-weight:500;text-shadow:0 0 1cqw #000;opacity:0;transition:opacity .3s;pointer-events:none}
 #note.show{opacity:.95}
 .key{position:absolute;width:20cqw;height:20cqw;margin:-10cqw 0 0 -10cqw;box-sizing:border-box;border-radius:50%;border:0;padding:0;background:none;cursor:pointer;outline:none}
-/* the glow: only the round keys light up, in pure white; nothing else on the screen changes */
-.key::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:var(--kg,0);
-  background:radial-gradient(circle,rgba(255,255,255,.86) 0,rgba(255,255,255,.8) 60%,rgba(255,255,255,.95) 100%);
-  box-shadow:0 0 3.4cqw 1.1cqw rgba(255,255,255,.95),0 0 8cqw 2.6cqw rgba(255,255,255,.5)}
 .key::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;opacity:0;transition:opacity .35s ease-out}
 .key.down::after{opacity:.4;transition:none}
 .txt{color:transparent;font-family:inherit;font-size:4.6cqw;font-weight:400;cursor:pointer}
@@ -52,6 +50,7 @@ body{display:flex;align-items:center;justify-content:center;
 </style>
 <div class="layer" id="lock">
   <div class="layer" id="wall"></div>
+  <div class="layer" id="glow"></div>
   <div id="title">Enter Passcode</div>
   <div id="digits" aria-live="off"><span></span><span></span><span></span><span></span></div>
   <div id="keys"></div>
@@ -77,8 +76,8 @@ body{display:flex;align-items:center;justify-content:center;
   // Timing, in milliseconds
   var HOLD_AFTER_ENTRY = 14000; // nothing happens
   var FLASH_LEAD       = 2000;  // flash starts flickering this long before the glow, and stops when the glow ends
-  var FLOOD            = 1;     // peak brightness of the key glow (1 = full strength)
-  var GLOW_RAMP        = 2500;  // keys fill with white light
+  var FLOOD            = 1;     // peak brightness of the glow (1 = full strength)
+  var GLOW_RAMP        = 2500;  // white parts of the photo fill with light
   var GLOW_HOLD        = 1500;  // stay at full brightness
   var GLOW_FADE        = 3500;  // light fades slowly back out
   var AFTER_GLOW       = 1000;  // pause after the glow stops
@@ -87,7 +86,7 @@ body{display:flex;align-items:center;justify-content:center;
   var UNLOCKED_AT      = 0;     // "Phone Unlocked" appears this long after the last digit
 
   var $ = function(id){return document.getElementById(id)};
-  var lock=$('lock'), home=$('home'), title=$('title'), frame=$('frame');
+  var lock=$('lock'), home=$('home'), glow=$('glow'), title=$('title'), frame=$('frame');
   var slots=[].slice.call($('digits').children);
   var keysEl=$('keys'), keyBy={};
   // key centres measured from the photo (750 x 1334)
@@ -200,11 +199,11 @@ body{display:flex;align-items:center;justify-content:center;
     var t0=performance.now(), total=GLOW_RAMP+GLOW_HOLD+GLOW_FADE;
     (function frame(now){
       var t=now-t0, env;
-      if(t>=total){keysEl.style.setProperty('--kg',0); glowRaf=0; return}
+      if(t>=total){glow.style.opacity=0; glowRaf=0; return}
       if(t<GLOW_RAMP) env=ease(t/GLOW_RAMP);
       else if(t<GLOW_RAMP+GLOW_HOLD) env=1;
       else env=1-ease((t-GLOW_RAMP-GLOW_HOLD)/GLOW_FADE);
-      keysEl.style.setProperty('--kg',(env*FLOOD).toFixed(3));   // only the round keys glow
+      glow.style.opacity=(env*FLOOD).toFixed(3);   // only the white parts of the background glow
       glowRaf=requestAnimationFrame(frame);
     })(t0);
     later(function(){stopFlash(false)},total);   // flash stops as the glow ends
@@ -229,7 +228,7 @@ body{display:flex;align-items:center;justify-content:center;
     timers.forEach(clearTimeout); timers=[];
     state='input'; code=''; saved=''; render('');
     title.textContent='Enter Passcode';
-    cancelAnimationFrame(glowRaf); glowRaf=0; keysEl.style.setProperty('--kg',0); stopFlash(true);
+    cancelAnimationFrame(glowRaf); glowRaf=0; glow.style.opacity=0; stopFlash(true);
     home.classList.remove('in'); lock.classList.remove('out'); frame.classList.remove('off');
   }
 
@@ -243,7 +242,7 @@ body{display:flex;align-items:center;justify-content:center;
   });
   document.addEventListener('contextmenu',function(e){e.preventDefault()});
   document.addEventListener('gesturestart',function(e){e.preventDefault()});
-  ['wall.jpg','home.jpg'].forEach(function(s){var i=new Image(); i.src=s});
+  ['wall.jpg','glow.jpg','home.jpg'].forEach(function(s){var i=new Image(); i.src=s});
 })();
 </script>
 </body>
